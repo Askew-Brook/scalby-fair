@@ -25,11 +25,13 @@ class SendContactEnquiry
         }
 
         $enquiryType = (string) $submission->get('enquiry_type');
-        $recipient = match ($enquiryType) {
-            'stalls' => $this->stallCatalogue->recipientEmail(),
-            'walk' => $this->walkCatalogue->recipientEmails()->first(),
-            default => globalSet('site')?->get('contact_form_recipient_email'),
-        };
+        // Restore the organiser routing after testing:
+        // $recipient = match ($enquiryType) {
+        //     'stalls' => $this->stallCatalogue->recipientEmail(), // Tom Gillon: thomas.owen@live.co.uk
+        //     'walk' => $this->walkCatalogue->recipientEmails()->first(), // Michael Whiteley: m.whiteley@chaoslab.co.uk
+        //     default => globalSet('site')?->get('contact_form_recipient_email'), // Peter Calow: petercalow@gmail.com
+        // };
+        $recipient = 'matthew@askewbrook.com';
 
         if (! filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
             report(new \RuntimeException("The contact enquiry recipient for [{$enquiryType}] is not configured."));

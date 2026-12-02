@@ -15,7 +15,9 @@
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.0",
-        "statamic/cms": "^6.0"
+        "statamic/cms": "^6.0",
+        "symfony/http-client": "^8.1",
+        "symfony/postmark-mailer": "^8.1"
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^4.0",
