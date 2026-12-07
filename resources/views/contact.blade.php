@@ -40,7 +40,7 @@
                             <div class="hidden" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
                             <div>
                                 @if(config('services.turnstile.site_key'))
-                                    <div class="cf-turnstile h-[140px] w-[150px]" data-sitekey="{{ config('services.turnstile.site_key') }}" data-action="contact" data-theme="light" data-size="compact" aria-describedby="contact-captcha-error"></div>
+                                    <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}" data-theme="light" data-size="normal" aria-describedby="contact-captcha-error"></div>
                                     <noscript><p class="mt-2 text-sm font-semibold text-barn-700">Please enable JavaScript to complete the security check and send your message.</p></noscript>
                                 @else
                                     <p class="text-sm font-semibold text-barn-700" role="alert">The security check is temporarily unavailable. Please try again later.</p>

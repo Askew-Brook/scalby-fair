@@ -17,7 +17,6 @@ return [
     'turnstile' => [
         'site_key' => env('TURNSTILE_SITE_KEY'),
         'secret_key' => env('TURNSTILE_SECRET_KEY'),
-        'hostname' => env('TURNSTILE_HOSTNAME', parse_url(env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
     ],
 
     'postmark' => [

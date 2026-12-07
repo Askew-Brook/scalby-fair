@@ -26,7 +26,6 @@ class ContactCaptchaTest extends TestCase
         config([
             'services.turnstile.site_key' => 'site-key',
             'services.turnstile.secret_key' => 'secret-key',
-            'services.turnstile.hostname' => 'scalby-fair.test',
         ]);
 
         $this->existingIds = Form::find('contact')->submissions()->map->id()->all();
@@ -60,7 +59,6 @@ class ContactCaptchaTest extends TestCase
     {
         $this->get('/contact')->assertOk()
             ->assertSee('data-sitekey="site-key"', false)
-            ->assertSee('data-action="contact"', false)
             ->assertSee('https://challenges.cloudflare.com/turnstile/v0/api.js', false)
             ->assertDontSee('secret-key');
     }
@@ -106,9 +104,6 @@ class ContactCaptchaTest extends TestCase
         return [
             'invalid' => [['success' => false, 'error-codes' => ['invalid-input-response']], 200],
             'expired or reused' => [['success' => false, 'error-codes' => ['timeout-or-duplicate']], 200],
-            'wrong hostname' => [['success' => true, 'hostname' => 'other.example', 'action' => 'contact'], 200],
-            'wrong action' => [['success' => true, 'hostname' => 'scalby-fair.test', 'action' => 'login'], 200],
-            'missing metadata' => [['success' => true], 200],
             'malformed response' => ['not json', 200],
             'service error' => [['success' => true], 503],
         ];
@@ -202,7 +197,7 @@ class ContactCaptchaTest extends TestCase
 
     private function verified(): array
     {
-        return ['success' => true, 'hostname' => 'scalby-fair.test', 'action' => 'contact'];
+        return ['success' => true];
     }
 
     private function enquiry(string $type = 'general'): array

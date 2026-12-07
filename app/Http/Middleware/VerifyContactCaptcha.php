@@ -61,14 +61,6 @@ class VerifyContactCaptcha
             return false;
         }
 
-        if (! $response->successful() || $response->json('success') !== true) {
-            return false;
-        }
-
-        // Cloudflare's dummy keys omit action and always return example.com.
-        return $testKey || (
-            $response->json('action') === 'contact'
-            && $response->json('hostname') === config('services.turnstile.hostname')
-        );
+        return $response->ok() && $response->json('success') === true;
     }
 }
