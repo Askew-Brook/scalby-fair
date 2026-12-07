@@ -38,6 +38,15 @@
                             <div><label class="field-label" for="contact-message">Your message *</label><textarea class="field-control min-h-44 resize-y" id="contact-message" name="message" required aria-describedby="contact-message-error">{{ old('message') }}</textarea>@if($formErrorBag->has('message'))<p id="contact-message-error" class="mt-2 text-sm font-semibold text-barn-700">{{ $formErrorBag->first('message') }}</p>@endif</div>
                             <label class="flex items-start gap-3 text-sm text-hedge-800"><input class="mt-1 size-5 shrink-0 accent-hedge-700" name="consent" type="checkbox" value="1" @checked(old('consent')) required><span>I agree that the Scalby Fair Committee may use these details to respond to my enquiry. Read our <a class="font-semibold text-barn-700 underline underline-offset-4" href="/privacy">privacy policy</a>. *</span></label>@if($formErrorBag->has('consent'))<p class="-mt-4 text-sm font-semibold text-barn-700">{{ $formErrorBag->first('consent') }}</p>@endif
                             <div class="hidden" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                            <div>
+                                @if(config('services.turnstile.site_key'))
+                                    <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}" data-theme="light" data-size="normal" aria-describedby="contact-captcha-error"></div>
+                                    <noscript><p class="mt-2 text-sm font-semibold text-barn-700">Please enable JavaScript to complete the security check and send your message.</p></noscript>
+                                @else
+                                    <p class="text-sm font-semibold text-barn-700" role="alert">The security check is temporarily unavailable. Please try again later.</p>
+                                @endif
+                                @if($formErrorBag->has('cf-turnstile-response'))<p id="contact-captcha-error" class="mt-2 text-sm font-semibold text-barn-700" role="alert">{{ $formErrorBag->first('cf-turnstile-response') }}</p>@endif
+                            </div>
                             <div><button class="inline-flex min-h-12 items-center justify-center border-2 border-barn-600 bg-barn-600 px-6 py-3 font-semibold text-white hover:-translate-y-0.5 hover:border-barn-700 hover:bg-barn-700" type="submit">Send message</button></div>
                         </s:form:contact>
                     </section>
@@ -52,4 +61,9 @@
             </div>
         </section>
     </main>
+    @if(config('services.turnstile.site_key'))
+        @push('scripts')
+            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        @endpush
+    @endif
 </x-layouts.app>
